@@ -299,9 +299,11 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   <p class="eyebrow">// contact</p>
   <h2>Let's build something reliable</h2>
   <div class="ct glass">
-    <p>I am open to entry-level Cloud Engineer and DevOps Engineer roles. Write to me at <a class="mail" href="mailto:soheld3880@gmail.com">soheld3880@gmail.com</a>.</p>
+    <p>I am open to entry-level Cloud Engineer and DevOps Engineer roles. Write to me at <span class="mail" id="mailtxt">soheld3880@gmail.com</span>.</p>
     <div class="row">
-      <a class="btn main" href="mailto:soheld3880@gmail.com">Email me</a>
+      <a class="btn main" href="https://mail.google.com/mail/?view=cm&fs=1&to=soheld3880@gmail.com&su=Opportunity%20for%20Cloud%20and%20DevOps%20Engineer" target="_blank" rel="noopener">Email me on Gmail</a>
+      <button class="btn" type="button" id="copymail">Copy email</button>
+      <span id="copied" style="font-family:var(--mono);font-size:13px;color:var(--ok);align-self:center"></span>
       <a class="btn" href="https://linkedin.com/in/sohel-deshing-aa8a29259">LinkedIn</a>
       <a class="btn" href="https://github.com/SonuDeshing777">GitHub</a>
     </div>
@@ -363,6 +365,12 @@ function upd(){m.forEach(function(o){o.cur+=(o.base-o.cur)*.15+(Math.random()-.5
  document.getElementById(o.s).setAttribute('points',o.h.map(function(y,i){return (i*120/29).toFixed(1)+','+(36-(y-mn)/sp*32).toFixed(1);}).join(' '));
  document.getElementById(o.v).textContent=o.fmt(o.cur);});}
 upd();if(!reduce)setInterval(upd,1100);
+
+var cb=document.getElementById('copymail'),cm=document.getElementById('copied');
+cb.addEventListener('click',function(){var t='soheld3880@gmail.com';
+ function ok(){cm.textContent='Copied';setTimeout(function(){cm.textContent='';},2000);}
+ function fb(){try{var r=document.createRange();r.selectNodeContents(document.getElementById('mailtxt'));var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();ok();}catch(e){cm.textContent='Select the email above and copy it';}}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb);}else fb();});
 
 var els=[].slice.call(document.querySelectorAll('.rv'));
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});els.forEach(function(e){io.observe(e);});}
