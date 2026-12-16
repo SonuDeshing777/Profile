@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sohel Deshing portfolio</title>
+<meta name="claude:search" content="Personal portfolio website for a cloud and DevOps engineer. Dark page with a full-screen animated background of AWS and Kubernetes services linked by moving data flows, a typing hero, a scrolling tools ticker, a simulated live cluster dashboard, skills, three projects, experience, education and contact links. Resembles a developer portfolio or cloud architecture visualization.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: fixed live-flow canvas behind one centered column of glass bands */
+  --bg:#080E1C; --surface:rgba(15,24,44,.82); --line:#233352; --text:#E8EEF9; --muted:#A3B1CE;
+  --accent:#FF9900; --cool:#4CC2FF; --ok:#3DDC97; --violet:#B58CFF; --coral:#FF6B4A;
+  --display:'Sora',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --mx:50%; --my:20%;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.65}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(520px circle at var(--mx) var(--my),rgba(255,153,0,.09),transparent 60%)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.page{position:relative;z-index:1}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+a{color:var(--cool)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.eyebrow{font-family:var(--mono);font-size:13px;color:var(--accent);margin:0 0 8px}
+h2{font-size:30px;margin-bottom:28px;position:relative;display:inline-block}
+h2::after{content:"";position:absolute;left:0;bottom:-8px;height:3px;width:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--cool),var(--ok),var(--violet),var(--accent));background-size:300% 100%;animation:sweep 6s linear infinite}
+@keyframes sweep{to{background-position:300% 0}}
+.chip{display:inline-block;font-family:var(--mono);font-size:12.5px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:rgba(8,14,28,.7);transition:color .2s,border-color .2s,transform .2s}
+.chip:hover{color:var(--text);border-color:var(--accent);transform:translateY(-2px)}
+.glass{background:var(--surface);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(6px);transition:transform .25s,box-shadow .25s,border-color .25s}
+.glass:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(255,153,0,.12);border-color:#3A4F7A}
+.rv{transform:translateY(18px);opacity:.55;transition:transform .6s ease,opacity .6s ease}
+.rv.in{transform:none;opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="page">
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:rgba(8,14,28,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.logo{font-family:var(--mono);font-size:14px;color:var(--text);text-decoration:none}
+.logo b{color:var(--accent);font-weight:500}
+.bar nav{display:flex;gap:18px;flex-wrap:wrap}
+.bar nav a{color:var(--muted);text-decoration:none;font-size:14px;position:relative}
+.bar nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--accent);transition:width .25s}
+.bar nav a:hover{color:var(--text)} .bar nav a:hover::after{width:100%}
+@media (max-width:640px){.bar nav a:nth-child(n+4){display:none}}
+</style>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="#top"><b>~/</b>sohel-deshing</a>
+  <nav aria-label="Sections"><a href="#flow">Flow</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<style>
+.hero{padding:60px 0 40px}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(90deg,var(--accent),#FFD27A,var(--cool),var(--accent));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 7s linear infinite}
+.role{font-family:var(--mono);color:var(--cool);font-size:17px;margin:14px 0 18px;min-height:28px}
+.role .cur{display:inline-block;width:9px;height:18px;background:var(--accent);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--muted);max-width:56ch;margin:0 0 24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;font-weight:500;text-decoration:none;font-size:15px;border:1px solid var(--line);color:var(--text);background:rgba(8,14,28,.6);transition:transform .2s,border-color .2s}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#1A1000}
+.btn:hover{border-color:var(--accent);transform:translateY(-2px)}
+.term{background:rgba(5,9,20,.88);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-family:var(--mono);font-size:13px;box-shadow:0 0 40px rgba(76,194,255,.08)}
+.term .top{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--muted)}
+.term .top i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.term .top i:nth-child(1){background:#FF5F57}.term .top i:nth-child(2){background:#FEBC2E}.term .top i:nth-child(3){background:#28C840}
+.term .top span{margin-left:8px}
+.term pre{margin:0;padding:16px;white-space:pre-wrap;line-height:1.7}
+.term .c{color:var(--ok)} .term .d{color:var(--muted)} .term .p{color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.stat{padding:16px 18px}
+.stat b{display:block;font-family:var(--display);font-size:26px;color:var(--accent)}
+.stat span{color:var(--muted);font-size:14px}
+@media (max-width:820px){.hero .grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+</style>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="grid">
+    <div>
+      <p class="eyebrow">Hyderabad, Telangana</p>
+      <h1>Sohel Allisaheb <span>Deshing</span></h1>
+      <p class="role"><span id="typed">Cloud and DevOps Engineer</span><i class="cur"></i></p>
+      <p class="lead">I build and automate infrastructure on AWS with Terraform, ship it to Kubernetes on Amazon EKS with ArgoCD, and watch it with Prometheus, Grafana and the EFK stack. B.Tech in Computer Science Engineering, July 2026, looking for an entry-level Cloud Engineer or DevOps Engineer role.</p>
+      <div class="cta"><a class="btn main" href="#projects">See my projects</a><a class="btn" href="#contact">Get in touch</a></div>
+    </div>
+    <div class="term" aria-label="Sample terminal">
+      <div class="top"><i></i><i></i><i></i><span>sample terminal</span></div>
+<pre><span class="p">$</span> terraform apply
+<span class="d">  vpc, ec2, alb, rds, eks ...</span>
+<span class="c">Apply complete!</span>
+<span class="p">$</span> argocd app sync microservices
+<span class="c">Synced</span> <span class="d">from GitHub to EKS</span>
+<span class="p">$</span> kubectl get pods
+<span class="c">Running</span> <span class="d">frontend, backend</span></pre>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat glass rv"><b>3</b><span>end-to-end cloud projects</span></div>
+    <div class="stat glass rv"><b>AWS + K8s</b><span>Terraform, EKS, ArgoCD, Helm</span></div>
+    <div class="stat glass rv"><b>3 months</b><span>full stack web development internship</span></div>
+  </div>
+</div></section>
+
+<style>
+.tick{overflow:hidden;border-block:1px solid var(--line);background:rgba(8,14,28,.7);padding:12px 0}
+.tick .run{display:flex;gap:12px;width:max-content;animation:marq 38s linear infinite}
+.tick:hover .run{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+</style>
+<div class="tick" aria-label="Tools"><div class="run" id="run"></div></div>
+
+<style>
+.pipe{display:flex;align-items:center;margin:0 0 8px}
+.pn{flex:0 0 auto;border-radius:10px;padding:10px 14px;text-align:center;min-width:104px}
+.pn b{display:block;font-family:var(--display);font-size:15px;font-weight:500}
+.pn span{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.pn.a{border-color:var(--accent)} .pn.b{border-color:var(--cool)} .pn.c{border-color:var(--ok)} .pn.d{border-color:var(--violet)}
+.lk{flex:1 1 20px;min-width:20px;height:3px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--accent) 0 8px,transparent 8px 14px);background-size:14px 3px;animation:run .8s linear infinite}
+.lk.b{background-image:repeating-linear-gradient(90deg,var(--cool) 0 8px,transparent 8px 14px)}
+.lk.c{background-image:repeating-linear-gradient(90deg,var(--ok) 0 8px,transparent 8px 14px)}
+.lk.d{background-image:repeating-linear-gradient(90deg,var(--violet) 0 8px,transparent 8px 14px)}
+@keyframes run{to{background-position:14px 0}}
+.note{color:var(--muted);font-size:14px;margin:14px 0 0;max-width:70ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+@media (max-width:760px){.pipe{flex-direction:column}.lk{width:3px;height:26px;flex:0 0 26px;background-size:3px 14px;background-image:repeating-linear-gradient(180deg,var(--accent) 0 8px,transparent 8px 14px)!important;animation-name:runv}.pn{width:100%}}
+@keyframes runv{to{background-position:0 14px}}
+</style>
+<section id="flow"><div class="wrap">
+  <p class="eyebrow">// how I ship</p>
+  <h2>From commit to cluster</h2>
+  <div class="pipe" role="img" aria-label="Pipeline from Git to GitHub to Terraform to Amazon EKS with ArgoCD to monitoring">
+    <div class="pn glass"><b>Git</b><span>commit</span></div><div class="lk"></div>
+    <div class="pn glass"><b>GitHub</b><span>source of truth</span></div><div class="lk"></div>
+    <div class="pn glass a"><b>Terraform</b><span>infrastructure</span></div><div class="lk b"></div>
+    <div class="pn glass b"><b>EKS + ArgoCD</b><span>GitOps deploy</span></div><div class="lk d"></div>
+    <div class="pn glass d"><b>Observe</b><span>metrics and logs</span></div>
+  </div>
+  <p class="note">The background shows the same idea live: Terraform builds the cloud, GitOps ships the apps, traffic reaches them through Route 53 and the load balancer, and logs and metrics flow back out to Kibana, Grafana and PagerDuty.</p>
+  <div class="legend"><span><i style="background:var(--accent)"></i>Provisioning</span><span><i style="background:var(--ok)"></i>GitOps delivery</span><span><i style="background:var(--cool)"></i>User traffic</span><span><i style="background:var(--coral)"></i>Data and queries</span><span><i style="background:var(--violet)"></i>Logs, metrics, alerts</span></div>
+</div></section>
+
+<style>
+.live{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.mt{padding:16px 18px}
+.mt small{font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+.mt b{display:block;font-family:var(--display);font-size:28px;margin:4px 0 6px}
+.mt svg{width:100%;height:40px;display:block}
+.mt polyline{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.6);opacity:.5}}
+</style>
+<section id="live"><div class="wrap">
+  <p class="eyebrow">// live cluster view</p>
+  <h2>Monitoring dashboard</h2>
+  <div class="live">
+    <div class="mt glass"><small><span><i class="dot"></i>requests per second</span><span>simulated</span></small><b id="v1">0</b><svg viewBox="0 0 120 40" preserveAspectRatio="none"><polyline id="s1" stroke="#4CC2FF" points=""/></svg></div>
+    <div class="mt glass"><small><span><i class="dot"></i>node CPU %</span><span>simulated</span></small><b id="v2">0</b><svg viewBox="0 0 120 40" preserveAspectRatio="none"><polyline id="s2" stroke="#FF9900" points=""/></svg></div>
+    <div class="mt glass"><small><span><i class="dot"></i>pods running</span><span>simulated</span></small><b id="v3">0</b><svg viewBox="0 0 120 40" preserveAspectRatio="none"><polyline id="s3" stroke="#3DDC97" points=""/></svg></div>
+    <div class="mt glass"><small><span><i class="dot"></i>log lines per second</span><span>simulated</span></small><b id="v4">0</b><svg viewBox="0 0 120 40" preserveAspectRatio="none"><polyline id="s4" stroke="#B58CFF" points=""/></svg></div>
+  </div>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{padding:18px 20px}
+.card h3{font-size:16px;margin-bottom:12px;color:var(--cool)}
+.card .chips{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<section id="skills"><div class="wrap">
+  <p class="eyebrow">// skills</p>
+  <h2>Tools I work with</h2>
+  <div class="sk">
+    <div class="card glass rv"><h3>Cloud platforms</h3><div class="chips"><span class="chip">EC2</span><span class="chip">RDS</span><span class="chip">VPC</span><span class="chip">ALB</span><span class="chip">API Gateway</span><span class="chip">Route 53</span><span class="chip">DynamoDB</span><span class="chip">Auto Scaling</span><span class="chip">Launch Templates</span><span class="chip">Bastion Host</span><span class="chip">EKS</span><span class="chip">ECR</span><span class="chip">IAM</span><span class="chip">S3</span><span class="chip">CloudWatch</span></div></div>
+    <div class="card glass rv"><h3>Infrastructure as code</h3><div class="chips"><span class="chip">Terraform</span><span class="chip">Ansible</span></div></div>
+    <div class="card glass rv"><h3>CI/CD and version control</h3><div class="chips"><span class="chip">Jenkins</span><span class="chip">GitHub Actions</span><span class="chip">ArgoCD</span><span class="chip">GitOps</span><span class="chip">Git</span><span class="chip">GitHub</span></div></div>
+    <div class="card glass rv"><h3>Containers and orchestration</h3><div class="chips"><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Helm</span><span class="chip">Amazon EKS</span><span class="chip">Amazon ECR</span><span class="chip">NGINX Ingress</span></div></div>
+    <div class="card glass rv"><h3>Monitoring and logging</h3><div class="chips"><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">Elasticsearch</span><span class="chip">Fluent Bit</span><span class="chip">Kibana</span><span class="chip">PagerDuty</span></div></div>
+    <div class="card glass rv"><h3>Systems and scripting</h3><div class="chips"><span class="chip">Linux</span><span class="chip">Nginx</span><span class="chip">Bash</span><span class="chip">Python</span></div></div>
+    <div class="card glass rv"><h3>Databases</h3><div class="chips"><span class="chip">MySQL (RDS)</span><span class="chip">DynamoDB</span><span class="chip">MongoDB</span></div></div>
+    <div class="card glass rv"><h3>Web development</h3><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">React.js</span><span class="chip">Bootstrap</span><span class="chip">REST APIs</span></div></div>
+  </div>
+</div></section>
+
+<style>
+.proj{display:grid;gap:18px}
+.pj{border-left:4px solid var(--accent);padding:22px 24px}
+.pj:nth-child(2){border-left-color:var(--cool)} .pj:nth-child(3){border-left-color:var(--ok)}
+.pj h3{font-size:20px;margin-bottom:12px}
+.pj .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pj ul{margin:0;padding-left:20px;color:var(--muted)}
+.pj li{margin:5px 0}
+.pj li::marker{color:var(--accent)}
+</style>
+<section id="projects"><div class="wrap">
+  <p class="eyebrow">// projects</p>
+  <h2>What I have built</h2>
+  <div class="proj">
+    <article class="pj glass rv">
+      <h3>AWS Full Stack Project with Monitoring using Terraform</h3>
+      <div class="chips"><span class="chip">Terraform</span><span class="chip">VPC</span><span class="chip">EC2</span><span class="chip">ALB</span><span class="chip">RDS MySQL</span><span class="chip">DynamoDB</span><span class="chip">API Gateway</span><span class="chip">Route 53</span><span class="chip">PagerDuty</span><span class="chip">Bastion Host</span><span class="chip">Auto Scaling</span><span class="chip">Nginx</span></div>
+      <ul>
+        <li>Deployed a full-stack web application on AWS with separate frontend, backend and database tiers, and wrote Terraform code to provision the complete environment as repeatable infrastructure as code.</li>
+        <li>Created a VPC and deployed a Bastion Host as the controlled entry point for administrative access to the application servers.</li>
+        <li>Provisioned frontend and backend Linux EC2 instances, configured Nginx to serve the web application, and used Application Load Balancers to distribute incoming traffic.</li>
+        <li>Configured Launch Templates and Auto Scaling Groups for scalable, reliable and highly available infrastructure.</li>
+        <li>Provisioned Amazon RDS MySQL as the data tier and added Amazon DynamoDB as a NoSQL database alongside it.</li>
+        <li>Set up Amazon API Gateway as the single entry point for the backend REST APIs.</li>
+        <li>Configured Amazon Route 53 DNS records to map a domain name to the Application Load Balancer.</li>
+        <li>Set up security groups to control traffic between the application tiers, and integrated PagerDuty so monitoring alerts notify the on-call engineer.</li>
+      </ul>
+    </article>
+    <article class="pj glass rv">
+      <h3>Microservices Project on AWS EKS</h3>
+      <div class="chips"><span class="chip">Terraform</span><span class="chip">Amazon EKS</span><span class="chip">Amazon ECR</span><span class="chip">Kubernetes</span><span class="chip">Helm</span><span class="chip">NGINX Ingress</span><span class="chip">ArgoCD</span><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">Elasticsearch</span><span class="chip">Fluent Bit</span><span class="chip">Kibana</span></div>
+      <ul>
+        <li>Built an end-to-end DevOps deployment of a microservices application on AWS EKS using Terraform, Kubernetes, GitHub and ArgoCD.</li>
+        <li>Provisioned the AWS infrastructure, including the Amazon EKS cluster, with Terraform.</li>
+        <li>Containerized the microservices with Docker and pushed the images to Amazon ECR, which the EKS cluster pulls from.</li>
+        <li>Implemented GitOps with ArgoCD to sync deployments from a GitHub repository to the cluster.</li>
+        <li>Used Helm to install and manage NGINX Ingress, ArgoCD, the EFK stack, Prometheus and Grafana, and configured NGINX Ingress to route external traffic to the services.</li>
+        <li>Set up monitoring with Prometheus and Grafana for cluster and application metrics.</li>
+        <li>Implemented centralized logging with the EFK stack: Fluent Bit collects container logs, Elasticsearch stores them and Kibana searches and analyzes them.</li>
+      </ul>
+    </article>
+    <article class="pj glass rv">
+      <h3>Full stack web projects</h3>
+      <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">MongoDB</span></div>
+      <ul>
+        <li>Mini-projects built during my internship: portfolio websites, calculators and expense tracker applications.</li>
+        <li>Backend services for form handling and database integration with Express and MongoDB, including RESTful APIs, authentication and CRUD operations.</li>
+      </ul>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.tl{border-left:2px solid var(--line);padding-left:22px;display:grid;gap:26px}
+.tl h3{font-size:18px}
+.tl .meta{font-family:var(--mono);font-size:13px;color:var(--accent);margin:4px 0 8px}
+.tl ul{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+.tl>div{position:relative}
+.tl>div::before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,153,0,.2);animation:pulse 2s ease-in-out infinite}
+</style>
+<section id="experience"><div class="wrap">
+  <p class="eyebrow">// experience</p>
+  <h2>Experience</h2>
+  <div class="tl">
+    <div class="rv">
+      <h3>Full Stack Web Development Intern</h3>
+      <p class="meta">SparkIIT (Powered by Wipro DICE ID) · 5 Sep 2025 to 4 Dec 2025</p>
+      <ul>
+        <li>Completed a 3-month internship focused on full-stack web development using HTML, CSS, JavaScript, Node.js, Express.js and MongoDB.</li>
+        <li>Developed multiple mini-projects including portfolio websites, calculators and expense tracker applications.</li>
+        <li>Built backend services for form handling and database integration, with hands-on RESTful APIs, authentication and CRUD operations.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.two ul{margin:0;padding-left:20px;color:var(--muted)}
+.two p{margin:0 0 4px;color:var(--muted)}
+</style>
+<section id="education"><div class="wrap">
+  <p class="eyebrow">// education and certifications</p>
+  <h2>Education</h2>
+  <div class="two">
+    <div class="card glass rv"><h3>B.Tech in Computer Science Engineering</h3>
+      <p>Nutan College Of Engineering And Research</p><p>Graduated July 2026 · CGPA 6.95 / 10</p></div>
+    <div class="card glass rv"><h3>Certifications and achievements</h3>
+      <ul><li>Full Stack Web Development, SparkIIT (Powered by Wipro DICE ID)</li><li>MS-CIT, Maharashtra State Certificate in Information Technology</li><li>Basic Tally</li><li>T-Hub Innovator Hackathon 2026</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.ct{padding:28px;display:grid;gap:12px;border-radius:14px}
+.ct p{margin:0;color:var(--muted)}
+.ct .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.mail{font-family:var(--mono);color:var(--text)}
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px;font-family:var(--mono);background:rgba(8,14,28,.8)}
+</style>
+<section id="contact"><div class="wrap">
+  <p class="eyebrow">// contact</p>
+  <h2>Let's build something reliable</h2>
+  <div class="ct glass">
+    <p>I am open to entry-level Cloud Engineer and DevOps Engineer roles. Write to me at <a class="mail" href="mailto:soheld3880@gmail.com">soheld3880@gmail.com</a>.</p>
+    <div class="row">
+      <a class="btn main" href="mailto:soheld3880@gmail.com">Email me</a>
+      <a class="btn" href="https://linkedin.com/in/sohel-deshing-aa8a29259">LinkedIn</a>
+      <a class="btn" href="https://github.com/SonuDeshing777">GitHub</a>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">Sohel Allisaheb Deshing · Cloud and DevOps Engineer · Hyderabad</div></footer>
+</div>
+
+<script>
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var cv=document.getElementById('bg'),cx=cv.getContext('2d'),W=0,H=0,DPR=1,mx=-999,my=-999;
+var COL={prov:'#FF9900',git:'#3DDC97',web:'#4CC2FF',data:'#FF6B4A',obs:'#B58CFF'};
+var NODES={
+ git:[.07,.12,'Git','git'],github:[.19,.07,'GitHub','git'],tf:[.33,.14,'Terraform','prov'],ecr:[.47,.07,'ECR','git'],argo:[.61,.13,'ArgoCD','git'],eks:[.80,.10,'EKS','git'],
+ r53:[.06,.40,'Route 53','web'],alb:[.21,.35,'ALB','web'],apigw:[.36,.43,'API Gateway','web'],ec2:[.52,.37,'EC2','web'],rds:[.68,.44,'RDS','data'],ddb:[.85,.38,'DynamoDB','data'],
+ vpc:[.10,.66,'VPC','prov'],s3:[.25,.72,'S3','data'],fb:[.41,.67,'Fluent Bit','obs'],es:[.57,.73,'Elasticsearch','obs'],kib:[.76,.68,'Kibana','obs'],
+ prom:[.30,.90,'Prometheus','obs'],graf:[.50,.93,'Grafana','obs'],pd:[.72,.91,'PagerDuty','obs']};
+var EDGES=[['git','github','git'],['github','argo','git'],['argo','eks','git'],['ecr','eks','git'],['tf','vpc','prov'],['tf','ec2','prov'],['tf','eks','prov'],['tf','rds','prov'],['github','tf','prov'],
+ ['r53','alb','web'],['alb','apigw','web'],['apigw','ec2','web'],['alb','ec2','web'],['ec2','rds','data'],['ec2','ddb','data'],['ec2','s3','data'],['vpc','alb','prov'],
+ ['eks','fb','obs'],['ec2','fb','obs'],['fb','es','obs'],['es','kib','obs'],['eks','prom','obs'],['prom','graf','obs'],['prom','pd','obs']];
+var keys=Object.keys(NODES),pk=[];
+EDGES.forEach(function(e,i){var n=e[2]==='obs'||e[2]==='prov'?2:3;for(var k=0;k<n;k++)pk.push({e:e,t:Math.random(),v:.0016+Math.random()*.0018});});
+function size(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);}
+function pos(k,t){var n=NODES[k];return [n[0]*W+Math.sin(t/2600+n[0]*20)*7,n[1]*H+Math.cos(t/3100+n[1]*20)*7];}
+function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath();}
+function hexA(h,a){var n=parseInt(h.slice(1),16);return 'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+a+')';}
+function draw(t){
+ cx.clearRect(0,0,W,H);
+ var P={};keys.forEach(function(k){P[k]=pos(k,t);});
+ EDGES.forEach(function(e){var a=P[e[0]],b=P[e[1]];cx.strokeStyle=hexA(COL[e[2]],.22);cx.lineWidth=1.2;cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke();});
+ pk.forEach(function(p){p.t+=p.v*(reduce?0:1);if(p.t>1)p.t-=1;var a=P[p.e[0]],b=P[p.e[1]],x=a[0]+(b[0]-a[0])*p.t,y=a[1]+(b[1]-a[1])*p.t,c=COL[p.e[2]];
+  var g=cx.createRadialGradient(x,y,0,x,y,10);g.addColorStop(0,hexA(c,.9));g.addColorStop(1,hexA(c,0));cx.fillStyle=g;cx.beginPath();cx.arc(x,y,10,0,6.3);cx.fill();
+  cx.fillStyle=c;cx.beginPath();cx.arc(x,y,2.4,0,6.3);cx.fill();});
+ cx.font='500 12px JetBrains Mono, monospace';cx.textBaseline='middle';cx.textAlign='center';
+ keys.forEach(function(k){var n=NODES[k],p=P[k],w=cx.measureText(n[2]).width+22,h=26,d=Math.hypot(p[0]-mx,p[1]-my),near=Math.max(0,1-d/170),c=COL[n[3]];
+  rr(p[0]-w/2,p[1]-h/2,w,h,8);cx.fillStyle='rgba(12,20,38,'+(.7+near*.2)+')';cx.fill();cx.strokeStyle=hexA(c,.45+near*.5);cx.lineWidth=1+near;cx.stroke();
+  cx.fillStyle='rgba(232,238,249,'+(.62+near*.38)+')';cx.fillText(n[2],p[0],p[1]+1);});
+}
+function loop(t){draw(t);if(!reduce)requestAnimationFrame(loop);}
+size();addEventListener('resize',function(){size();if(reduce)draw(0);});
+addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;document.documentElement.style.setProperty('--mx',e.clientX+'px');document.documentElement.style.setProperty('--my',e.clientY+'px');});
+addEventListener('mouseleave',function(){mx=my=-999;});
+requestAnimationFrame(loop);
+
+var tools=['AWS','Terraform','Kubernetes','Amazon EKS','ArgoCD','Helm','Docker','Prometheus','Grafana','Elasticsearch','Fluent Bit','Kibana','Route 53','API Gateway','DynamoDB','RDS','ALB','Amazon ECR','Jenkins','GitHub Actions','Ansible','Linux','Python','Bash'];
+var run=document.getElementById('run'),h='';
+for(var r=0;r<2;r++)tools.forEach(function(t){h+='<span class="chip">'+t+'</span>';});
+run.innerHTML=h;
+
+var words=['Cloud and DevOps Engineer','Terraform on AWS','Kubernetes on Amazon EKS','GitOps with ArgoCD','Monitoring with Prometheus and Grafana'],wi=0,ci=words[0].length,del=true,el=document.getElementById('typed');
+if(!reduce)setTimeout(function tick(){var w=words[wi];if(del){ci--;if(ci<=0){del=false;wi=(wi+1)%words.length;}}else{ci++;if(ci>=words[wi].length){del=true;el.textContent=words[wi];return setTimeout(tick,2200);}}el.textContent=words[wi].slice(0,ci);setTimeout(tick,del?28:55);},2400);
+
+var m=[{v:'v1',s:'s1',base:420,amp:90,fmt:function(x){return Math.round(x);}},{v:'v2',s:'s2',base:46,amp:14,fmt:function(x){return Math.round(x)+'%';}},{v:'v3',s:'s3',base:12,amp:2,fmt:function(x){return Math.round(x);}},{v:'v4',s:'s4',base:1800,amp:400,fmt:function(x){return Math.round(x);}}];
+m.forEach(function(o){o.h=[];for(var i=0;i<30;i++)o.h.push(o.base+(Math.random()-.5)*o.amp);o.cur=o.base;});
+function upd(){m.forEach(function(o){o.cur+=(o.base-o.cur)*.15+(Math.random()-.5)*o.amp*.6;o.h.push(o.cur);o.h.shift();
+ var mn=Math.min.apply(0,o.h),mxv=Math.max.apply(0,o.h),sp=(mxv-mn)||1;
+ document.getElementById(o.s).setAttribute('points',o.h.map(function(y,i){return (i*120/29).toFixed(1)+','+(36-(y-mn)/sp*32).toFixed(1);}).join(' '));
+ document.getElementById(o.v).textContent=o.fmt(o.cur);});}
+upd();if(!reduce)setInterval(upd,1100);
+
+var els=[].slice.call(document.querySelectorAll('.rv'));
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});els.forEach(function(e){io.observe(e);});}
+else els.forEach(function(e){e.classList.add('in');});
+})();
+</script>
+</body>
+</html>
